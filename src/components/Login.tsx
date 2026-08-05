@@ -1,7 +1,12 @@
 import { useRef, useState } from "react";
+type InputType = {
+  email: string | undefined;
+  password: string | undefined;
+  checkbox: boolean | undefined;
+};
 
 export default function Login() {
-  const [formState, setFormState] = useState({
+  const [formState, setFormState] = useState<InputType>({
     email: "",
     password: "",
     checkbox: false,
@@ -9,16 +14,26 @@ export default function Login() {
   const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
   const agreeRef = useRef<HTMLInputElement>(null);
-  const handleForm = (e) => {
-    const emailValue = emailRef.current?.value;
-    const pwValue = passwordRef.current?.value;
-    const agreeValue = agreeRef.current?.value;
+  const emailValue = emailRef.current?.value;
+  const pwValue = passwordRef.current?.value;
+  const agreeValue = agreeRef.current?.checked;
+  const handleForm = () => {
     setFormState({
       ...formState,
       email: emailValue,
       password: pwValue,
       checkbox: agreeValue,
     });
+  };
+  const handleButton = () => {
+    if (!emailValue) {
+      alert("이메일을 입력하세요");
+      emailRef.current?.focus();
+    } else if (!pwValue) {
+      alert("패스워드를 입력하세요");
+      passwordRef.current?.focus();
+    } else if (!formState.checkbox) alert("약관에 동의해 주세요");
+    return console.log(formState);
   };
   return (
     <>
@@ -62,6 +77,7 @@ export default function Login() {
               <button
                 type="submit"
                 className="h-[44px] text-sm w-full bg-[#4F4F4F] text-[#F5F5F5] rounded-lg disabled:bg-[#BDBDBD] disabled:cursor-not-allowed"
+                onSubmit={handleButton}
               >
                 Log In
               </button>
