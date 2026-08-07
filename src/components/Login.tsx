@@ -14,26 +14,26 @@ export default function Login() {
   const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
   const agreeRef = useRef<HTMLInputElement>(null);
-  const emailValue = emailRef.current?.value;
-  const pwValue = passwordRef.current?.value;
-  const agreeValue = agreeRef.current?.checked;
   const handleForm = () => {
     setFormState({
-      ...formState,
-      email: emailValue,
-      password: pwValue,
-      checkbox: agreeValue,
+      email: emailRef.current?.value ?? "",
+      password: passwordRef.current?.value ?? "",
+      checkbox: agreeRef.current?.checked ?? false,
     });
   };
-  const handleButton = () => {
-    if (!emailValue) {
+  const handleButton = (e: React.FormEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    if (!formState.email) {
       alert("이메일을 입력하세요");
       emailRef.current?.focus();
-    } else if (!pwValue) {
+    } else if (!formState.password) {
       alert("패스워드를 입력하세요");
       passwordRef.current?.focus();
-    } else if (!formState.checkbox) alert("약관에 동의해 주세요");
-    return console.log(formState);
+    } else if (formState.checkbox) {
+      alert("약관에 동의해 주세요");
+    }
+    alert("로그인에 성공했습니다");
+    return;
   };
   return (
     <>
